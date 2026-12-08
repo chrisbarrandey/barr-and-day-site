@@ -1,4 +1,5 @@
 import location from "../../content/location.json";
+import { SocialLinks } from "../ui/SocialLinks";
 
 type LocationSectionProps = {
   isOpen: boolean;
@@ -51,6 +52,8 @@ export function LocationSection({ isOpen, opensAt, opensLabel }: LocationSection
             {location.phone}
           </a>
         </div>
+
+        <SocialLinks />
       </div>
     </section>
   );
