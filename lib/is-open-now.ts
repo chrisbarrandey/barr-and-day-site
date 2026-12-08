@@ -2,26 +2,26 @@ type DaySchedule = { open: string; close: string } | null;
 
 // 0 = domingo ... 6 = sábado
 const SCHEDULE: Record<number, DaySchedule> = {
-  0: { open: "09:00", close: "14:00" }, // domingo
+  0: { open: "08:30", close: "14:00" }, // domingo
   1: null, // lunes
   2: null, // martes
-  3: { open: "08:00", close: "13:00" }, // miércoles
-  4: { open: "08:00", close: "13:00" }, // jueves
-  5: { open: "08:00", close: "13:00" }, // viernes
-  6: { open: "09:00", close: "14:00" }, // sábado
+  3: null, // miércoles
+  4: { open: "08:30", close: "14:00" }, // jueves
+  5: { open: "08:30", close: "14:00" }, // viernes
+  6: { open: "08:30", close: "14:00" }, // sábado
 };
 
 // Horizon City / El Paso, TX está en horario de Montaña, no Central.
 const TIMEZONE = "America/Denver";
 
 const DAY_LABELS = [
-  "domingo",
-  "lunes",
-  "martes",
-  "miércoles",
-  "jueves",
-  "viernes",
-  "sábado",
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
 ];
 
 function getPartsInTZ(date: Date) {
@@ -79,7 +79,7 @@ export function getOpenStatus(now: Date = new Date()): OpenStatus {
       return { isOpen: true };
     }
     if (nowMinutes < openMin) {
-      return { isOpen: false, opensAt: formatTime(today.open), opensLabel: "hoy" };
+      return { isOpen: false, opensAt: formatTime(today.open), opensLabel: "today" };
     }
   }
 
@@ -90,7 +90,7 @@ export function getOpenStatus(now: Date = new Date()): OpenStatus {
       return {
         isOpen: false,
         opensAt: formatTime(sched.open),
-        opensLabel: i === 1 ? "mañana" : DAY_LABELS[nextDay],
+        opensLabel: i === 1 ? "tomorrow" : DAY_LABELS[nextDay],
       };
     }
   }
