@@ -10,6 +10,11 @@ type MenuItem = {
   note?: string;
 };
 
+// Los precios se muestran sin el símbolo "$" (menos fricción al leer el menú).
+// Para volver a mostrarlo, cambia SHOW_CURRENCY_SYMBOL a true.
+const SHOW_CURRENCY_SYMBOL = false;
+const money = (p: string) => (SHOW_CURRENCY_SYMBOL ? p : p.replace("$", ""));
+
 function Row({ item, size = "medium" }: { item: MenuItem; size?: "large" | "medium" | "small" }) {
   return (
     <div className={`menu-row menu-row--${size}`}>
@@ -23,12 +28,12 @@ function Row({ item, size = "medium" }: { item: MenuItem; size?: "large" | "medi
           {item.prices.map((v) => (
             <span className="menu-row__variant" key={v.label}>
               <span className="menu-row__variant-label">{v.label}</span>
-              <Price value={v.price} />
+              <Price value={money(v.price)} />
             </span>
           ))}
         </span>
       ) : (
-        <Price value={item.price ?? ""} anchor={item.anchor} />
+        <Price value={money(item.price ?? "")} anchor={item.anchor} />
       )}
     </div>
   );
