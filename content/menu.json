@@ -27,22 +27,7 @@
       "price": "$5.75"
     }
   ],
-  "seasonal": [
-    {
-      "name": "Pumpkin Cheesecake Latte",
-      "prices": [
-        {
-          "label": "Hot",
-          "price": "$5.25"
-        },
-        {
-          "label": "Iced",
-          "price": "$5.75"
-        }
-      ],
-      "note": "Espresso, pumpkin and milk. Iced is topped with cream cheese pumpkin cold foam."
-    }
-  ],
+  "seasonal": [],
   "lattesAndMore": [
     {
       "name": "Latte",
